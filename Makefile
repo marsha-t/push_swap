@@ -1,4 +1,4 @@
-NAME = push_swap.a
+NAME = push_swap
 LIBFT = libft.a
 LIBFT_DIR = libft
 CFLAGS = -Wall -Wextra -Werror

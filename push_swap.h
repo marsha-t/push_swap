@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/01/29 11:24:17 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/03 16:03:04 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 # define PUSH_SWAP_H
 
 #include <stdlib.h>
+#include <unistd.h>
+#include <limits.h>
 
 typedef struct s_stack
 {
