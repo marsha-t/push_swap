@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/04 17:11:21 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/04 19:18:04 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ int	ft_isdigit(int c)
 }
 
 /* MODIFIED LIBFT FUNCTIONS WITH SAME NAMES */
-// ft_atoi modified to return a long 
-long	ft_atoi(const char *str)	// oi: no need to check for whitespace? check that it is numeric 
+/* ft_atoi modified to return a long and deal with arbitrary number of +/- */
+long	ft_atoi(const char *str) 
 {
 	long long	r;
 	long long	x;
@@ -35,10 +35,10 @@ long	ft_atoi(const char *str)	// oi: no need to check for whitespace? check that
 	r = 0;
 	while ((*str == 32) || (*str >= 9 && *str <= 13))
 		str++;
-	if ((*str == '-') || (*str == '+'))
+	while ((*str == '-') || (*str == '+'))
 	{
 		if (*str == '-')
-			s = -1;
+			s *= -1;
 		str++;
 	}
 	while ((*str >= '0') && (*str <= '9'))
@@ -53,7 +53,6 @@ long	ft_atoi(const char *str)	// oi: no need to check for whitespace? check that
 	}
 	return (r);
 }
-
 
 t_stack	*ft_lstnew(int nbr)
 {
@@ -78,17 +77,18 @@ void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
 	else
 	{
 		(*end)->next = new;
-		new->prev = (*end);
 		(*end) = new;
 	}
 }
 
 /* NEW FUNCTIONS */ 
-void	ft_lstfree(t_stack **start, int error)	// if using meta, need to free meta as well 
+void	ft_lstfree(t_stack **start, t_meta **meta, int error)
 {
 	t_stack *current;
 	t_stack *next;
 
+	if (error == 1)
+		write(1, "Error\n", 6);
 	current = *start;
 		while (current)
 		{
@@ -96,17 +96,12 @@ void	ft_lstfree(t_stack **start, int error)	// if using meta, need to free meta 
 			free(current);
 			current = next;
 		}
-	if (error == 1)
-	{
-		write(1, "Error\n", 6);
-	}
-	
+	free(*meta);
+	meta = 0;
 }
 
-/* ft_dup_minmax checks for duplicates in given arguments */
-int	ft_is_dup(int n, t_stack *start, t_meta *meta)
+int	ft_is_dup(int n, t_stack *start)
 {
-	
 	while (start)
 	{
 		if (start->nbr == n)
@@ -115,34 +110,35 @@ int	ft_is_dup(int n, t_stack *start, t_meta *meta)
 	}	
 	return (0);
 }
-
-
 /* Create circular list for stack a*/
-t_stack	*ft_create_st_a(int argc, char **argv, t_meta *meta)
+t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
 {
-	t_stack	*start;		// oi: many variables
+	t_stack	*start;
 	t_stack *end;
 	t_stack *new;
-	long	n;
 	int		i;
+	long	n;
 
+	(void)meta;
 	start = 0;
 	end = 0;
 	i = 1;
 	while (i < argc)
 	{
-		if (ft_isdigit(argv[i][0]) && (ft_atoi(argv[i]) >= INT_MIN && ft_atoi(argv[i]) <= INT_MAX))	// oi: check for only numeric arguments and in INT range
+		n = ft_atoi(argv[i]);
+		if (ft_isdigit(argv[i][0]) && (n >= INT_MIN && n <= INT_MAX) && !ft_is_dup((int) n, start))
 		{
-			n = ft_atoi(argv[i]);			// oi: shift checking into separate function?
-			if (ft_is_dup((int) n, start))
-				return (0);
 			new = ft_lstnew((int) n);
+			if (!new)
+				return (0);
 			ft_lstadd_back(&start, &end, new);
 		}
 		else
 			return (0);
 		i++;
 	}
+
+
 	return (start);
 }
 
@@ -171,13 +167,13 @@ int	main(int argc, char **argv)
 	meta = ft_create_meta();
 	stack_a = ft_create_st_a(argc, argv, &meta);
 	if (!stack_a)
-		ft_lstfree(&stack_a, 1);
+		ft_lstfree(&stack_a, &meta, 1);
 	// while (!ft_rot_sort())
 
 	printf("%d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
 	// oi: run checks on stack a - if error, free and print error messgae
 	// oi: check whether circular sorted 
 	// oi: free
-	ft_lstfree(&stack_a, 0);
+	ft_lstfree(&stack_a, &meta, 0);
 	return (0);
 }
