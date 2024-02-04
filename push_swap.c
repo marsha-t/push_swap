@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/04 19:18:04 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/04 21:06:26 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,22 +82,26 @@ void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
 }
 
 /* NEW FUNCTIONS */ 
-void	ft_lstfree(t_stack **start, t_meta **meta, int error)
+int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only)
 {
 	t_stack *current;
 	t_stack *next;
 
-	if (error == 1)
-		write(1, "Error\n", 6);
-	current = *start;
+	if (meta_only == 0)
+	{
+		current = *start;
 		while (current)
 		{
 			next = current->next;
 			free(current);
 			current = next;
 		}
+	}
 	free(*meta);
 	meta = 0;
+	if (error == 1)
+		write(1, "Error\n", 6);
+	return (0);
 }
 
 int	ft_is_dup(int n, t_stack *start)
@@ -119,7 +123,6 @@ t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
 	int		i;
 	long	n;
 
-	(void)meta;
 	start = 0;
 	end = 0;
 	i = 1;
@@ -128,6 +131,15 @@ t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
 		n = ft_atoi(argv[i]);
 		if (ft_isdigit(argv[i][0]) && (n >= INT_MIN && n <= INT_MAX) && !ft_is_dup((int) n, start))
 		{
+			if (i == 1)
+			{
+				(*meta)->a_min = n;
+				(*meta)->a_max = n;
+			}
+			if (i > 1 && (n > (*meta)->a_max))
+				(*meta)->a_max = n;
+			if (i > 1 && (n < (*meta)->a_min))
+				(*meta)->a_min = n;
 			new = ft_lstnew((int) n);
 			if (!new)
 				return (0);
@@ -137,16 +149,39 @@ t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
 			return (0);
 		i++;
 	}
-
-
 	return (start);
 }
 
-// int	ft_check_sorted(t_stack *stack)
-// {
+int	ft_check_sorted(t_stack *stack)
+{
+	t_stack	*current;
 	
-// }
+	current = stack;
+	while (current->next)
+	{
+		if (current->nbr > current->next->nbr)
+			return (0);
+		current = current->next;
+	}
+	return (1);
+}
 
+void	ft_do_sa(t_stack **stack)
+{
+	int temp; 
+
+	temp = (*stack)->nbr;
+	(*stack)->nbr = (*stack)->next->nbr;
+	(*stack)->next->nbr = temp;
+}
+
+// void	ft_do_ra(t_stack **stack)
+// {
+// 	t_stack *temp;
+
+// 	temp = *stack;
+// 	*stack = stack 
+// }
 t_meta	*ft_create_meta(void)
 {
 	t_meta *meta;
@@ -165,15 +200,18 @@ int	main(int argc, char **argv)
 	if (argc == 1)
 		return (0);
 	meta = ft_create_meta();
+	if (!meta)
+		return (ft_lstfree(&stack_a, &meta, 1, 1));
 	stack_a = ft_create_st_a(argc, argv, &meta);
 	if (!stack_a)
-		ft_lstfree(&stack_a, &meta, 1);
+		return (ft_lstfree(&stack_a, &meta, 1, 0));
 	// while (!ft_rot_sort())
 
 	printf("%d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
+	printf("%d, %d\n", meta->a_min, meta->a_max);
+	printf("%d\n", ft_check_sorted(stack_a));
 	// oi: run checks on stack a - if error, free and print error messgae
 	// oi: check whether circular sorted 
 	// oi: free
-	ft_lstfree(&stack_a, &meta, 0);
-	return (0);
+	return (ft_lstfree(&stack_a, &meta, 0, 0));
 }
