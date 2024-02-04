@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/03 16:03:04 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/04 14:07:12 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,14 @@ typedef struct s_stack
 	int				nbr;
 	// int				index;
 }	t_stack;
+
+
+typedef struct s_meta
+{
+	int	a_min;
+	int a_max;
+	int	b_min;
+	int	b_max;
+}	t_meta;
 
 #endif

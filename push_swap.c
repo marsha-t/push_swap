@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/03 16:43:02 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/04 17:11:21 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ long	ft_atoi(const char *str)	// oi: no need to check for whitespace? check that
 	return (r);
 }
 
+
 t_stack	*ft_lstnew(int nbr)
 {
 	t_stack	*new;
@@ -63,7 +64,6 @@ t_stack	*ft_lstnew(int nbr)
 	{
 		new->nbr = nbr;
 		new->next = 0;
-		new->prev = 0;
 	}
 	return (new);
 }
@@ -84,35 +84,7 @@ void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
 }
 
 /* NEW FUNCTIONS */ 
-// void	ft_lstfree(t_stack **start, int numnodes, int error)
-// {
-// 	t_stack *current;
-// 	t_stack *next;
-
-// 	current = *start;
-// 	if (error == 1)
-// 	{
-// 		write(1, "Error\n", 6);
-// 		while (current)
-// 		{
-// 			next = current->next;
-// 			free(current);
-// 			current = next;
-// 		}
-// 	}
-// 	else
-// 	{
-// 		while (numnodes--)
-// 		{
-// 			next = current->next;
-// 			free(current);
-// 			current = next;
-// 		}
-// 	}
-// }
-
-
-void	ft_lstfree(t_stack **start, int error)
+void	ft_lstfree(t_stack **start, int error)	// if using meta, need to free meta as well 
 {
 	t_stack *current;
 	t_stack *next;
@@ -131,9 +103,10 @@ void	ft_lstfree(t_stack **start, int error)
 	
 }
 
-
-int	ft_is_dup(int n, t_stack *start)
+/* ft_dup_minmax checks for duplicates in given arguments */
+int	ft_is_dup(int n, t_stack *start, t_meta *meta)
 {
+	
 	while (start)
 	{
 		if (start->nbr == n)
@@ -143,10 +116,11 @@ int	ft_is_dup(int n, t_stack *start)
 	return (0);
 }
 
+
 /* Create circular list for stack a*/
-t_stack	*ft_create_st_a(int argc, char **argv)
+t_stack	*ft_create_st_a(int argc, char **argv, t_meta *meta)
 {
-	t_stack	*start;
+	t_stack	*start;		// oi: many variables
 	t_stack *end;
 	t_stack *new;
 	long	n;
@@ -159,7 +133,7 @@ t_stack	*ft_create_st_a(int argc, char **argv)
 	{
 		if (ft_isdigit(argv[i][0]) && (ft_atoi(argv[i]) >= INT_MIN && ft_atoi(argv[i]) <= INT_MAX))	// oi: check for only numeric arguments and in INT range
 		{
-			n = ft_atoi(argv[i]);
+			n = ft_atoi(argv[i]);			// oi: shift checking into separate function?
 			if (ft_is_dup((int) n, start))
 				return (0);
 			new = ft_lstnew((int) n);
@@ -169,21 +143,36 @@ t_stack	*ft_create_st_a(int argc, char **argv)
 			return (0);
 		i++;
 	}
-	end->next = start;
-	start->prev = end;
 	return (start);
+}
+
+// int	ft_check_sorted(t_stack *stack)
+// {
+	
+// }
+
+t_meta	*ft_create_meta(void)
+{
+	t_meta *meta;
+	meta = malloc(sizeof(t_meta));
+	(meta)->a_max = 0;
+	(meta)->a_min = 0;
+	(meta)->b_max = 0;
+	(meta)->b_min = 0;
 }
 
 int	main(int argc, char **argv)
 {
 	t_stack	*stack_a;
+	t_meta	*meta;
 	
 	if (argc == 1)
 		return (0);
-	stack_a = ft_create_st_a(argc, argv);
+	meta = ft_create_meta();
+	stack_a = ft_create_st_a(argc, argv, &meta);
 	if (!stack_a)
-		// ft_lstfree(&stack_a, argc - 1, 1);
 		ft_lstfree(&stack_a, 1);
+	// while (!ft_rot_sort())
 
 	printf("%d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
 	// oi: run checks on stack a - if error, free and print error messgae
