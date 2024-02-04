@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/04 21:06:26 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/04 21:11:00 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,6 +149,7 @@ t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
 			return (0);
 		i++;
 	}
+	end->next = start;
 	return (start);
 }
 
@@ -175,12 +176,13 @@ void	ft_do_sa(t_stack **stack)
 	(*stack)->next->nbr = temp;
 }
 
-// void	ft_do_ra(t_stack **stack)
+void	ft_do_r(t_stack **stack)
+{
+	*stack = (*stack)->next;
+}
+// void	ft_do_rr(t_stack **stack)
 // {
-// 	t_stack *temp;
-
-// 	temp = *stack;
-// 	*stack = stack 
+// 	*stack = 
 // }
 t_meta	*ft_create_meta(void)
 {
@@ -210,6 +212,9 @@ int	main(int argc, char **argv)
 	printf("%d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
 	printf("%d, %d\n", meta->a_min, meta->a_max);
 	printf("%d\n", ft_check_sorted(stack_a));
+	ft_do_ra(&stack_a);
+	printf("after rotation: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
+	
 	// oi: run checks on stack a - if error, free and print error messgae
 	// oi: check whether circular sorted 
 	// oi: free
