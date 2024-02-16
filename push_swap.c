@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/04 21:11:00 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/04 23:03:06 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ t_stack	*ft_lstnew(int nbr)
 	{
 		new->nbr = nbr;
 		new->next = 0;
+		new->prev = 0;
 	}
 	return (new);
 }
@@ -77,11 +78,13 @@ void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
 	else
 	{
 		(*end)->next = new;
+		new->prev = (*end);
 		(*end) = new;
 	}
 }
 
 /* NEW FUNCTIONS */ 
+
 int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only)
 {
 	t_stack *current;
@@ -90,8 +93,10 @@ int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only)
 	if (meta_only == 0)
 	{
 		current = *start;
-		while (current)
+		next = current->next;
+		while (next != *start)
 		{
+			printf("free node: %d\n", current->nbr);
 			next = current->next;
 			free(current);
 			current = next;
@@ -150,6 +155,7 @@ t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
 		i++;
 	}
 	end->next = start;
+	start->prev = end;
 	return (start);
 }
 
@@ -158,7 +164,7 @@ int	ft_check_sorted(t_stack *stack)
 	t_stack	*current;
 	
 	current = stack;
-	while (current->next)
+	while (current->next != stack)
 	{
 		if (current->nbr > current->next->nbr)
 			return (0);
@@ -180,18 +186,76 @@ void	ft_do_r(t_stack **stack)
 {
 	*stack = (*stack)->next;
 }
-// void	ft_do_rr(t_stack **stack)
-// {
-// 	*stack = 
-// }
-t_meta	*ft_create_meta(void)
+
+void	ft_do_rr(t_stack **stack)
+{
+	*stack = (*stack)->prev;
+}
+
+t_meta	*ft_create_meta(int argc)
 {
 	t_meta *meta;
 	meta = malloc(sizeof(t_meta));
-	(meta)->a_max = 0;
-	(meta)->a_min = 0;
-	(meta)->b_max = 0;
-	(meta)->b_min = 0;
+	meta->argc = argc - 1;
+	// meta->a_max = 0;	// unnecessary?
+	// meta->a_min = 0;
+	// meta->b_max = 0;
+	// meta->b_min = 0;
+}
+
+int ft_strlen(char *str)
+{
+	int i;
+	
+	i = 0;
+	while (str[i])
+		i++;
+	return (i);
+}
+
+void	ft_print_op(char *str, int n)
+{
+	int i;
+	int len;
+
+	len = ft_strlen(str);
+	i = 0;
+	while (i < n)
+	{
+		write(1, str, len);
+		write(1, "\n", 1);
+		i++;
+	}
+}
+int	ft_rot_sort(t_stack *stack_a, t_meta *meta)
+{
+	int	i;
+	t_stack	*current;
+	
+	i = 0;
+	current = stack_a;
+	
+	while (1)
+	{
+		if (current->nbr == meta->a_min)
+			break;
+		else
+		{
+			current = current->next;
+			i++;
+		}
+	}
+	if (ft_check_sorted(current) == 1)
+	{
+		printf("i: %d\n", i);
+		if (i <= (meta->argc / 2))
+			ft_print_op("ra", i);
+		else
+			ft_print_op("rra", meta->argc - i);
+		return (1);
+	}
+	else
+		return (0);
 }
 
 int	main(int argc, char **argv)
@@ -201,19 +265,22 @@ int	main(int argc, char **argv)
 	
 	if (argc == 1)
 		return (0);
-	meta = ft_create_meta();
+	meta = ft_create_meta(argc);
 	if (!meta)
 		return (ft_lstfree(&stack_a, &meta, 1, 1));
 	stack_a = ft_create_st_a(argc, argv, &meta);
 	if (!stack_a)
 		return (ft_lstfree(&stack_a, &meta, 1, 0));
 	// while (!ft_rot_sort())
-
-	printf("%d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
-	printf("%d, %d\n", meta->a_min, meta->a_max);
-	printf("%d\n", ft_check_sorted(stack_a));
-	ft_do_ra(&stack_a);
-	printf("after rotation: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
+	printf("stack_a: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
+	printf("meta: min: %d, max: %d\n", meta->a_min, meta->a_max);
+	printf("check_sort: %d\n", ft_check_sorted(stack_a));
+	printf("rot_sort: %d\n", ft_rot_sort(stack_a, meta));
+	
+	// ft_do_r(&stack_a);
+	// printf("after rotation: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
+	// ft_do_rr(&stack_a);
+	// printf("after reverse rotation: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
 	
 	// oi: run checks on stack a - if error, free and print error messgae
 	// oi: check whether circular sorted 
