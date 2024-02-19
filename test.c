@@ -88,6 +88,40 @@ int	ft_rot_sort(t_stack *stack_a, int min, int argc)
 	else
 		return (0);
 }
+
+
+int	ft_min(t_stack *stack)
+{
+	int min;
+	t_stack *current;
+	
+	current = stack;
+	min = stack->nbr;
+	current = current->next;
+	while (current != stack)
+	{
+		if (current->nbr < min)
+			min = current->nbr;
+		current = current->next;
+	}
+	return (min);
+}
+int	ft_max(t_stack *stack)
+{
+	int max;
+	t_stack *current;
+	
+	current = stack;
+	max = stack->nbr;
+	current = current->next;
+	while (current != stack)
+	{
+		if (current->nbr > max)
+			max = current->nbr;
+		current = current->next;
+	}
+	return (max);
+}
 int main(void)
 {
 	t_stack *node1 = malloc(sizeof(t_stack));
@@ -111,7 +145,8 @@ int main(void)
 
 	// ft_lstfree(&node1);
 	// printf("%d\n", ft_check_sorted(node1));
-
-	printf("%d\n", ft_rot_sort(node1, 1, 3));
+	// printf("%d\n", ft_rot_sort(node1, 1, 3));
+	printf("%d\n", ft_min(node1));
+	printf("%d\n", ft_max(node1));
 
 }
