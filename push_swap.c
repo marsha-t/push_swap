@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/19 11:34:32 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/19 12:14:31 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -224,7 +224,7 @@ int	ft_max(t_stack *stack)
 	}
 	return (max);
 }
-void	ft_do_pb(t_meta **meta, t_stack **stack_a, t_stack **stack_b) // include number of pushes?
+void	ft_do_pb(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
 {
 	t_stack *temp;
 	
@@ -243,8 +243,6 @@ void	ft_do_pb(t_meta **meta, t_stack **stack_a, t_stack **stack_b) // include nu
 	else
 	{
 		temp->next = (*stack_b);
-
-		
 		if ((*meta)->b_size == 1)
 		{
 			temp->prev = (*stack_b);
@@ -266,8 +264,39 @@ void	ft_do_pb(t_meta **meta, t_stack **stack_a, t_stack **stack_b) // include nu
 	(*meta)->b_size += 1;
 	if (temp->nbr == (*meta)->a_min)
 		(*meta)->a_min = ft_min(*stack_a);
-	// else if (temp->nbr == (*meta)->a_max)
-	// 	(*meta)->a_max = ft_max(*stack_a);
+	else if (temp->nbr == (*meta)->a_max)
+		(*meta)->a_max = ft_max(*stack_a);
+}
+
+void	ft_do_pa(t_meta **meta, t_stack **stack_a, t_stack **stack_b) 
+{
+	t_stack *temp;
+	
+	temp = *stack_b;
+	if ((*meta)->b_size > 1)
+	{
+		*stack_b = (*stack_b)->next;
+		(*stack_b)->prev = temp->prev;
+	}
+	temp->prev->next = *stack_b;
+	temp->next = (*stack_a);
+	temp->prev = (*stack_a)->prev;
+	(*stack_a)->prev->next = temp;
+	(*stack_a)->prev = temp;
+	(*stack_a) = temp;
+	(*meta)->a_size += 1;
+	(*meta)->b_size -= 1;
+	if (temp->nbr > (*meta)->a_max)
+		(*meta)->a_max = temp->nbr;
+	else if (temp->nbr < (*meta)->a_min)
+		(*meta)->a_min = temp->nbr;
+	if ((*meta)->b_size > 0)
+	{
+		if (temp->nbr == (*meta)->b_min)
+			(*meta)->b_min = ft_min(*stack_b);
+		else if (temp->nbr == (*meta)->b_max)
+			(*meta)->b_max = ft_max(*stack_b);
+	}
 }
 
 t_meta	*ft_create_meta(int argc)
@@ -277,10 +306,6 @@ t_meta	*ft_create_meta(int argc)
 	meta->argc = argc - 1;
 	meta->a_size = argc - 1;
 	meta->b_size = 0; 
-	// meta->a_max = 0;	// unnecessary?
-	// meta->a_min = 0;
-	// meta->b_max = 0;
-	// meta->b_min = 0;
 }
 
 int ft_strlen(char *str)
@@ -325,7 +350,7 @@ int	ft_rot_sort(t_stack *stack_a, t_meta *meta)
 			i++;
 		}
 	}
-	if (ft_check_sorted(current) == 1)
+	if (ft_check_sorted(current) == 1 && meta->b_size == 0)
 	{
 		printf("i: %d\n", i);
 		if (i <= (meta->argc / 2))
@@ -360,9 +385,17 @@ int	main(int argc, char **argv)
 			ft_do_pb(&meta, &stack_a, &stack_b);
 			ft_print_op("pb", 2);
 		}
+		else
+		{
 		// calculate which a to push
 		// push a to b	
+		}
 	}
+	// if (meta->b_size > 0)
+	// {
+		// ft_push_back(&meta, &stack_a, &stack_b);
+		// ft_rot_sort(stack_a, meta);
+	// }
 	
 	printf("stack_a: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
 	printf("meta: min: %d, max: %d\n", meta->a_min, meta->a_max);
@@ -374,8 +407,5 @@ int	main(int argc, char **argv)
 	// ft_do_rr(&stack_a);
 	// printf("after reverse rotation: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
 	
-	// oi: run checks on stack a - if error, free and print error messgae
-	// oi: check whether circular sorted 
-	// oi: free
 	return (ft_lstfree(&stack_a, &meta, 0, 0));
 }
