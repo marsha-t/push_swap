@@ -57,71 +57,7 @@ void	ft_print_op(char *str, int n)
 		i++;
 	}
 }
-int	ft_rot_sort(t_stack *stack_a, int min, int argc)
-// int	ft_rot_sort(t_stack *stack_a, t_meta *meta)
-{
-	int	i;
-	t_stack	*current;
-	
-	i = 0;
-	current = stack_a;
-	
-	while (1)
-	{
-		if (current->nbr == min)
-			break;
-		else
-		{
-			current = current->next;
-			i++;
-		}
-	}
-	if (ft_check_sorted(current) == 1)
-	{
-		printf("i: %d\n", i);
-		if (i <= (argc / 2))
-			ft_print_op("ra", i);		//oi: add on code to optimise to use rra
-		else
-			ft_print_op("rra", argc - i);
-		return (1);
-	}
-	else
-		return (0);
-}
 
-
-int	ft_min(t_stack *stack)
-{
-	int min;
-	t_stack *current;
-	
-	current = stack;
-	min = stack->nbr;
-	current = current->next;
-	while (current != stack)
-	{
-		if (current->nbr < min)
-			min = current->nbr;
-		current = current->next;
-	}
-	return (min);
-}
-int	ft_max(t_stack *stack)
-{
-	int max;
-	t_stack *current;
-	
-	current = stack;
-	max = stack->nbr;
-	current = current->next;
-	while (current != stack)
-	{
-		if (current->nbr > max)
-			max = current->nbr;
-		current = current->next;
-	}
-	return (max);
-}
 int main(void)
 {
 	t_stack *node1 = malloc(sizeof(t_stack));

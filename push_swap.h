@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/19 09:23:17 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/20 09:07:41 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,9 @@ typedef struct s_meta
 	int a_max;
 	int	b_min;
 	int	b_max;
+	int ra;
+	int rb;
+	int steps;
 }	t_meta;
 
 #endif

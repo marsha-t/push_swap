@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/19 12:14:31 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/20 14:37:54 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -182,14 +182,16 @@ void	ft_do_sa(t_stack **stack)
 	(*stack)->next->nbr = temp;
 }
 
-void	ft_do_r(t_stack **stack)
+void	ft_do_r(t_stack **stack, int n)
 {
-	*stack = (*stack)->next;
+	while (n--)
+		*stack = (*stack)->next;
 }
 
-void	ft_do_rr(t_stack **stack)
+void	ft_do_rr(t_stack **stack, int n)
 {
-	*stack = (*stack)->prev;
+	while (n--)
+		*stack = (*stack)->prev;
 }
 
 int	ft_min(t_stack *stack)
@@ -306,6 +308,7 @@ t_meta	*ft_create_meta(int argc)
 	meta->argc = argc - 1;
 	meta->a_size = argc - 1;
 	meta->b_size = 0; 
+	meta->steps = INT_MAX;
 }
 
 int ft_strlen(char *str)
@@ -352,7 +355,6 @@ int	ft_rot_sort(t_stack *stack_a, t_meta *meta)
 	}
 	if (ft_check_sorted(current) == 1 && meta->b_size == 0)
 	{
-		printf("i: %d\n", i);
 		if (i <= (meta->argc / 2))
 			ft_print_op("ra", i);
 		else
@@ -361,6 +363,226 @@ int	ft_rot_sort(t_stack *stack_a, t_meta *meta)
 	}
 	else
 		return (0);
+}
+
+int	ft_cheapest_rb(t_meta *meta, int a_nbr, t_stack *stack_b)
+{
+	int j;
+	int rb;
+	
+	j = 0; 
+	if ((a_nbr > meta->b_max) || (a_nbr < meta->b_min))
+	{
+		while (stack_b->nbr != meta->b_max)
+		{
+			stack_b = stack_b->next;
+			j++;
+		}
+	}
+	else
+	{
+		while (!(a_nbr > stack_b->nbr && a_nbr < stack_b->prev->nbr))
+		{
+			stack_b = stack_b->next;
+			j++;
+		}
+	}
+	if (j <= meta->b_size / 2)
+		rb = j;
+	else
+		rb = -(meta->b_size - j);
+	return (rb);	
+}
+
+int	ft_abs(int x)
+{
+	if (x < 0)
+		return (-x);
+	return (x);
+}
+
+int ft_combine_steps(int ra, int rb)
+{
+	int steps;
+	int	joint;
+	
+	steps = 0;
+	joint = 0;
+	if (ra > 0 && rb > 0)
+	{
+		if (ra <= rb)
+			joint = ra;
+		else
+			joint = rb;
+		ra -= joint;
+		rb -= joint;
+	}
+	else if (ra < 0 && rb < 0)
+	{
+		if (ra >= rb)
+			joint = -ra;
+		else
+			joint = -rb;
+		ra += joint;
+		rb += joint;
+	}
+	steps = joint;
+	if (ra != 0)
+		steps += ft_abs(ra);
+	if (rb != 0)
+		steps += ft_abs(rb);
+	return (steps);
+}
+void	ft_cheapest_pb(t_meta **meta, t_stack *stack_a, t_stack *stack_b)
+{
+	int	i;
+	int	ra;
+	int rb;
+	int steps;
+	
+	i = 0; 
+	while (i < (*meta)->a_size)
+	{
+		if (i <= (*meta)->a_size / 2)
+			ra = i;
+		else
+			ra = -((*meta)->a_size - i);
+		
+		rb = ft_cheapest_rb(*meta, stack_a->nbr, stack_b);
+		steps = ft_combine_steps(ra, rb);
+		if (steps < (*meta)->steps)
+		{
+			(*meta)->steps = steps;
+			(*meta)->ra = ra;
+			(*meta)->rb = rb;
+		}
+		if (steps == 0)
+			return ;
+		i++;
+		stack_a = stack_a->next;
+	}
+}
+
+void	ft_do_cheapest_pb(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
+{
+	int joint;
+	
+	if ((*meta)->ra >= 0 && (*meta)->rb >= 0)
+	{
+		if ((*meta)->ra <= (*meta)->rb)
+			joint = (*meta)->ra;
+		else
+			joint = (*meta)->rb;
+		ft_do_r(stack_a, joint);
+		ft_do_r(stack_b, joint);
+		ft_print_op("rr", joint);
+		(*meta)->rb -= joint;
+		(*meta)->ra -= joint;
+	}
+	else if ((*meta)->ra < 0 && (*meta)->rb < 0)
+	{
+		if ((*meta)->ra >= (*meta)->rb)
+			joint = ft_abs((*meta)->ra);
+		else
+			joint = ft_abs((*meta)->rb);
+		ft_do_rr(stack_a, joint);
+		ft_do_rr(stack_b, joint);
+		ft_print_op("rrr", joint);
+		(*meta)->rb += joint;
+		(*meta)->ra += joint;
+	}
+	if ((*meta)->ra > 0)
+	{
+		ft_do_r(stack_a, (*meta)->ra);
+		ft_print_op("ra", (*meta)->ra);
+	}
+	else
+	{
+		ft_do_rr(stack_a, ft_abs((*meta)->ra));
+		ft_print_op("rra", ft_abs((*meta)->ra));
+	}	
+	if ((*meta)->rb > 0)
+	{
+		ft_do_r(stack_b, (*meta)->rb);
+		ft_print_op("rb", (*meta)->rb);
+	}
+	else
+	{
+		ft_do_rr(stack_b, ft_abs((*meta)->rb));
+		ft_print_op("rrb", ft_abs((*meta)->rb));
+	}
+	ft_do_pb(meta, stack_a, stack_b);
+	ft_print_op("pb", 1);
+	(*meta)->steps = INT_MAX;
+}
+
+
+void	ft_sort_3(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
+{
+	if ((*stack_a)->nbr < (*stack_a)->next->nbr && (*stack_a)->nbr < (*stack_a)->prev->nbr && (*stack_a)->next->nbr > (*stack_a)->prev->nbr)
+	{
+		ft_do_sa(stack_a);
+		ft_print_op("sa", 1);
+	}
+	else if ((*stack_a)->nbr > (*stack_a)->next->nbr && (*stack_a)->nbr < (*stack_a)->prev->nbr && (*stack_a)->next->nbr < (*stack_a)->prev->nbr)
+	{
+		ft_do_sa(stack_a);
+		ft_print_op("sa", 1);
+	}
+	else if ((*stack_a)->nbr > (*stack_a)->next->nbr && (*stack_a)->nbr > (*stack_a)->prev->nbr && (*stack_a)->next->nbr > (*stack_a)->prev->nbr)
+	{
+		ft_do_sa(stack_a);
+		ft_print_op("sa", 1);
+	}
+}
+int ft_cheapest_pa(t_meta *meta, t_stack *stack_a, int b_nbr)
+{
+	int i; 
+	
+	i = 0;
+	if ((b_nbr > meta->a_max) || (b_nbr < meta->a_min))
+	{
+		while (stack_a->nbr != meta->a_min)
+		{
+			stack_a = stack_a->next;
+			i++;
+		}
+	}
+	else
+	{
+		while (!(b_nbr < stack_a->nbr && b_nbr > stack_a->prev->nbr))
+		{
+			stack_a = stack_a->next;
+			i++;
+		}
+	}
+	
+	if (i <= meta->a_size / 2)
+		return (i);
+	else
+		return (-meta->a_size + i);
+}
+
+void	ft_push_back(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
+{
+	int i;
+	
+	while ((*meta)->b_size)
+	{
+		i = ft_cheapest_pa(*meta, *stack_a, (*stack_b)->nbr);
+		if (i > 0)
+		{
+			ft_do_r(stack_a, i);
+			ft_print_op("ra", i);
+		}
+		else
+		{
+			ft_do_rr(stack_a, -i);
+			ft_print_op("rra", -i);
+		}
+		ft_do_pa(meta, stack_a, stack_b);
+		ft_print_op("pa", 1);
+	}
 }
 
 int	main(int argc, char **argv)
@@ -377,7 +599,7 @@ int	main(int argc, char **argv)
 	stack_a = ft_create_st_a(argc, argv, &meta);
 	if (!stack_a)
 		return (ft_lstfree(&stack_a, &meta, 1, 0));
-	while (!ft_rot_sort(stack_a, meta))
+	while (!ft_rot_sort(stack_a, meta) && meta->a_size > 3)
 	{
 		if (meta->b_size == 0)
 		{
@@ -387,25 +609,21 @@ int	main(int argc, char **argv)
 		}
 		else
 		{
-		// calculate which a to push
-		// push a to b	
+			printf("top of stack_a and b: %d, %d\n", stack_a->nbr, stack_b->nbr);
+			ft_cheapest_pb(&meta, stack_a, stack_b);
+			ft_do_cheapest_pb(&meta, &stack_a, &stack_b);
 		}
 	}
-	// if (meta->b_size > 0)
-	// {
-		// ft_push_back(&meta, &stack_a, &stack_b);
-		// ft_rot_sort(stack_a, meta);
-	// }
-	
-	printf("stack_a: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
-	printf("meta: min: %d, max: %d\n", meta->a_min, meta->a_max);
-	printf("check_sort: %d\n", ft_check_sorted(stack_a));
-	printf("rot_sort: %d\n", ft_rot_sort(stack_a, meta));
-	
-	// ft_do_r(&stack_a);
-	// printf("after rotation: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
-	// ft_do_rr(&stack_a);
-	// printf("after reverse rotation: %d, %d, %d, %d\n", stack_a->nbr, stack_a->next->nbr, stack_a->next->next->nbr, stack_a->next->next->next->nbr);
-	
+
+	if (meta->a_size == 3 && meta->b_size > 0)
+	{
+		printf("top of stack_a and b: %d, %d\n", stack_a->nbr, stack_b->nbr);
+		ft_sort_3(&meta, &stack_a, &stack_b);
+	}
+	if (meta->b_size > 0)
+	{
+		ft_push_back(&meta, &stack_a, &stack_b);
+		ft_rot_sort(stack_a, meta);
+	}
 	return (ft_lstfree(&stack_a, &meta, 0, 0));
 }
