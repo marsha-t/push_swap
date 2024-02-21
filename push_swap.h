@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/21 10:04:14 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/21 10:07:47 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 # define PUSH_SWAP_H
 
-#include <stdlib.h>
-#include <unistd.h>
-#include <limits.h>
+# include <stdlib.h>
+# include <unistd.h>
+# include <limits.h>
 
 typedef struct s_stack
 {
@@ -28,19 +28,19 @@ typedef struct s_stack
 typedef struct s_meta
 {
 	int	argc;
-	int a_size; 
-	int b_size;
+	int	a_size;
+	int	b_size;
 	int	a_min;
-	int a_max;
+	int	a_max;
 	int	b_min;
 	int	b_max;
-	int ra;
-	int rb;
-	int steps;
+	int	ra;
+	int	rb;
+	int	steps;
 }	t_meta;
 
 t_stack	*ft_lstnew(int nbr);
 void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new);
-int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only);
+int		ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only);
 
 #endif
