@@ -2,7 +2,7 @@ NAME = push_swap
 # LIBFT = libft.a
 # LIBFT_DIR = libft
 CFLAGS = -Wall -Wextra -Werror
-CFILES = push_swap.c 
+CFILES = pass_arg.c lst_op.c operations.c basic_ft.c meta.c check_sort.c push_b.c final_sort.c push_swap.c 
 OFILES = ${CFILES:.c=.o}
 
 all: $(NAME)
