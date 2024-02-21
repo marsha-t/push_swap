@@ -6,26 +6,39 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/20 14:37:54 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/21 10:04:05 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-/* ORIGINAL LIBFT FUNCTIONS*/
-
-int	ft_isdigit(int c)
+int	ft_isdigit(char *str)
 {
-	if ((c >= '0') && (c <= '9'))
-		return (1);
-	else
+	int	i;
+
+	i = 0;
+	if (str[i] == '-')
+		i++;
+	while (str[i])
+	{
+		if ((str[i] >= '0') && (str[i] <= '9'))
+			i++;
+		else
+			return (0);
+	}
+	if (i == 0)
 		return (0);
+	if (i == 1 && str[0] == '-')
+		return (0);
+	if (i > 11)
+		return (0);
+	return (1);
 }
 
 /* MODIFIED LIBFT FUNCTIONS WITH SAME NAMES */
 /* ft_atoi modified to return a long and deal with arbitrary number of +/- */
-long	ft_atoi(const char *str) 
+long	ft_atoi(const char *str)
 {
 	long long	r;
 	long long	x;
@@ -83,8 +96,6 @@ void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
 	}
 }
 
-/* NEW FUNCTIONS */ 
-
 int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only)
 {
 	t_stack *current;
@@ -96,7 +107,6 @@ int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only)
 		next = current->next;
 		while (next != *start)
 		{
-			printf("free node: %d\n", current->nbr);
 			next = current->next;
 			free(current);
 			current = next;
@@ -105,9 +115,10 @@ int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only)
 	free(*meta);
 	meta = 0;
 	if (error == 1)
-		write(1, "Error\n", 6);
+		write(2, "Error\n", 6);
 	return (0);
 }
+
 
 int	ft_is_dup(int n, t_stack *start)
 {
@@ -134,7 +145,7 @@ t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
 	while (i < argc)
 	{
 		n = ft_atoi(argv[i]);
-		if (ft_isdigit(argv[i][0]) && (n >= INT_MIN && n <= INT_MAX) && !ft_is_dup((int) n, start))
+		if (ft_isdigit(argv[i]) && (n >= INT_MIN && n <= INT_MAX) && !ft_is_dup((int) n, start))
 		{
 			if (i == 1)
 			{
@@ -309,6 +320,8 @@ t_meta	*ft_create_meta(int argc)
 	meta->a_size = argc - 1;
 	meta->b_size = 0; 
 	meta->steps = INT_MAX;
+
+	return (meta);
 }
 
 int ft_strlen(char *str)
@@ -335,7 +348,7 @@ void	ft_print_op(char *str, int n)
 		i++;
 	}
 }
-int	ft_rot_sort(t_stack *stack_a, t_meta *meta)
+int	ft_rot_sort(t_stack *stack_a, t_meta *meta, int sort)
 {
 	int	i;
 	t_stack	*current;
@@ -353,14 +366,16 @@ int	ft_rot_sort(t_stack *stack_a, t_meta *meta)
 			i++;
 		}
 	}
-	if (ft_check_sorted(current) == 1 && meta->b_size == 0)
+	if (ft_check_sorted(current) == 1 && sort == 1)
 	{
 		if (i <= (meta->argc / 2))
 			ft_print_op("ra", i);
 		else
 			ft_print_op("rra", meta->argc - i);
-		return (1);
+		return (2);
 	}
+	else if (ft_check_sorted(current) == 1)
+		return (1);
 	else
 		return (0);
 }
@@ -516,8 +531,7 @@ void	ft_do_cheapest_pb(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
 	(*meta)->steps = INT_MAX;
 }
 
-
-void	ft_sort_3(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
+void	ft_sort_3(t_stack **stack_a)
 {
 	if ((*stack_a)->nbr < (*stack_a)->next->nbr && (*stack_a)->nbr < (*stack_a)->prev->nbr && (*stack_a)->next->nbr > (*stack_a)->prev->nbr)
 	{
@@ -598,8 +612,8 @@ int	main(int argc, char **argv)
 		return (ft_lstfree(&stack_a, &meta, 1, 1));
 	stack_a = ft_create_st_a(argc, argv, &meta);
 	if (!stack_a)
-		return (ft_lstfree(&stack_a, &meta, 1, 0));
-	while (!ft_rot_sort(stack_a, meta) && meta->a_size > 3)
+		return (ft_lstfree(&stack_a, &meta, 1, 1));
+	while (!ft_rot_sort(stack_a, meta, 0) && meta->a_size > 3)
 	{
 		if (meta->b_size == 0)
 		{
@@ -609,21 +623,14 @@ int	main(int argc, char **argv)
 		}
 		else
 		{
-			printf("top of stack_a and b: %d, %d\n", stack_a->nbr, stack_b->nbr);
 			ft_cheapest_pb(&meta, stack_a, stack_b);
 			ft_do_cheapest_pb(&meta, &stack_a, &stack_b);
 		}
 	}
-
-	if (meta->a_size == 3 && meta->b_size > 0)
-	{
-		printf("top of stack_a and b: %d, %d\n", stack_a->nbr, stack_b->nbr);
-		ft_sort_3(&meta, &stack_a, &stack_b);
-	}
+	if (meta->a_size == 3)
+		ft_sort_3(&stack_a);
 	if (meta->b_size > 0)
-	{
 		ft_push_back(&meta, &stack_a, &stack_b);
-		ft_rot_sort(stack_a, meta);
-	}
+	ft_rot_sort(stack_a, meta, 1);
 	return (ft_lstfree(&stack_a, &meta, 0, 0));
 }

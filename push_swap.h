@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/20 09:07:41 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/21 10:04:14 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,7 @@ typedef struct s_stack
 	struct s_stack	*next;
 	struct s_stack	*prev;
 	int				nbr;
-	// int				index;
 }	t_stack;
-
 
 typedef struct s_meta
 {
@@ -40,5 +38,9 @@ typedef struct s_meta
 	int rb;
 	int steps;
 }	t_meta;
+
+t_stack	*ft_lstnew(int nbr);
+void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new);
+int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only);
 
 #endif

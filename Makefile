@@ -1,8 +1,8 @@
 NAME = push_swap
-LIBFT = libft.a
-LIBFT_DIR = libft
+# LIBFT = libft.a
+# LIBFT_DIR = libft
 CFLAGS = -Wall -Wextra -Werror
-CFILES = 
+CFILES = push_swap.c 
 OFILES = ${CFILES:.c=.o}
 
 all: $(NAME)
@@ -10,20 +10,14 @@ all: $(NAME)
 %o: %c 
 	cc ${CFLAGS} -c $< -o ${<:.c=.o}
 
-$(NAME): $(LIBFT) $(OFILES)
-	cp $(LIBFT_DIR)/$(LIBFT) $(NAME)
-	ar rcs $(NAME) $(OFILES)
-
-$(LIBFT):
-	make -C $(LIBFT_DIR)
+$(NAME): 
+	cc $(CFILES) -o $(NAME)
 
 clean:
-	rm -f $(OFILES)
-	make -C $(LIBFT_DIR) clean
+	rm -f $(NAME)
 
 fclean: clean
 	rm -f $(NAME)
-	make -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
