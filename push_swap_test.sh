@@ -50,7 +50,7 @@ fi
 
 if [ -z "$1" ] || [ $1 != -b ]; then
 printf ${BLUE}"\n-------------------------------------------------------------\n"${DEF_COLOR};
-printf ${BLUE}"\n\t\t\tCONTROL ERRORS\t\n"${DEF_COLOR};
+printf ${BLUE}"\n\t\t\t\t\n"${DEF_COLOR};
 printf ${BLUE}"\n-------------------------------------------------------------\n\n"${DEF_COLOR};
 
 ARG="a"

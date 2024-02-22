@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:28:52 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/21 12:21:54 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/22 10:32:45 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,13 @@ t_stack	*ft_lstnew(int nbr)
 	return (new);
 }
 
-void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
+void	ft_lstadd(t_stack **start, t_stack **end, t_stack *new, t_meta **meta)
 {
 	if (!new)
+	{
+		ft_error_free(start, meta);
 		return ;
+	}
 	if (!(*start))
 	{
 		*start = new;
@@ -41,22 +44,26 @@ void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
 		new->prev = (*end);
 		(*end) = new;
 	}
+	(*meta)->a_size += 1;
 }
 
 int	ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only)
 {
 	t_stack	*current;
 	t_stack	*next;
+	int		i;
 
+	i = 0;
 	if (meta_only == 0)
 	{
 		current = *start;
 		next = current->next;
-		while (next != *start)
+		while (i < (*meta)->a_size)
 		{
 			next = current->next;
 			free(current);
 			current = next;
+			i++;
 		}
 	}
 	free(*meta);

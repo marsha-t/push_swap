@@ -1,6 +1,6 @@
 NAME = libft.a
 CFLAGS = -Wall -Wextra -Werror
-CFILES = ft_strlen.c ft_atoi.c  
+CFILES = ft_strlen.c ft_atoi.c get_next_line.c get_next_line_utils.c
 OFILES = ${CFILES:.c=.o}
 
 all: $(NAME)

@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 06:31:48 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/22 10:31:53 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,16 +40,16 @@ typedef struct s_meta
 	int	steps;
 }	t_meta;
 
-// pass_arg
 int		ft_isdigit(char *str);
 int		ft_is_dup(int n, t_stack *start);
 t_stack	*ft_minmax_lstnew(t_meta **meta, int i, long n);
-int	ft_checks(char *str, long n, t_stack *start);
+int		ft_error_free(t_stack **start, t_meta **meta);
+int		ft_checks(char *str, t_stack **start, t_meta **meta);
 t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta);
 
-// lst_op
 t_stack	*ft_lstnew(int nbr);
-void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new);
+void	ft_lstadd(t_stack **start, t_stack **end, t_stack *new, t_meta **meta);
+
 int		ft_lstfree(t_stack **start, t_meta **meta, int error, int meta_only);
 
 void	ft_do_sa(t_stack **stack);

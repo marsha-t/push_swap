@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pass_arg.c                                         :+:      :+:    :+:   */
+/*   checks.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/02/21 14:28:24 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 06:32:42 by mateo            ###   ########.fr       */
+/*   Created: 2024/02/22 10:30:03 by mateo             #+#    #+#             */
+/*   Updated: 2024/02/22 10:30:08 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,38 +63,22 @@ t_stack	*ft_minmax_lstnew(t_meta **meta, int i, long n)
 	return (new);
 }
 
-int	ft_checks(char *str, long n, t_stack *start)
+int	ft_error_free(t_stack **start, t_meta **meta)
 {
-	if (ft_isdigit(str) && (n >= INT_MIN && n <= INT_MAX)
-		&& !ft_is_dup((int) n, start))
-		return (1);
+	if (!(*start))
+		ft_lstfree(start, meta, 1, 1);
+	else
+		ft_lstfree(start, meta, 1, 0);
 	return (0);
 }
 
-t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta)
+int	ft_checks(char *str, t_stack **start, t_meta **meta)
 {
-	t_stack	*start;
-	t_stack	*end;
-	t_stack	*new;
-	int		i;
 	long	n;
 
-	start = 0;
-	end = 0;
-	i = 1;
-	while (i < argc)
-	{
-		n = ft_atoi(argv[i]);
-		if (ft_checks(argv[i], n, start) == 1)
-		{
-			new = ft_minmax_lstnew(meta, i, n);
-			ft_lstadd_back(&start, &end, new);
-		}
-		else if (ft_checks(argv[i], n, start) == 0 || !new)
-			return (0);
-		i++;
-	}
-	end->next = start;
-	start->prev = end;
-	return (start);
+	n = ft_atoi(str);
+	if (ft_isdigit(str) && (n >= INT_MIN && n <= INT_MAX)
+		&& !ft_is_dup((int) n, *start))
+		return (1);
+	return (ft_error_free(start, meta));
 }
