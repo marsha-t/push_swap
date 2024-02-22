@@ -1,28 +1,38 @@
 NAME = push_swap
-# LIBFT = libft.a
-# LIBFT_DIR = libft
+LIBFT = libft.a
+LIBFT_DIR = libft
 CFLAGS = -Wall -Wextra -Werror
-CFILES = pass_arg.c lst_op.c operations.c basic_ft.c meta.c check_sort.c push_b.c final_sort.c push_swap.c 
+CFILES = basic_ft.c cheap_pb.c check_sort.c do_cheap_pb.c do_pa.c do_pb.c final_sort.c lst_op.c meta.c operations.c pass_arg.c push_swap.c
+BONUS = checker
+BONUS_CFILES = checker.c
 OFILES = ${CFILES:.c=.o}
+BONUS_OFILES = ${BONUS_CFILES:.c=.o}
+INCLUDE = -L ./libft -lft
 
 all: $(NAME)
 
 %o: %c 
 	cc ${CFLAGS} -c $< -o ${<:.c=.o}
 
-$(NAME): 
-	cc $(CFILES) -o $(NAME)
+$(NAME): $(LIBFT) $(OFILES)
+	cc $(CFLAGS) $(OFILES) -o $(NAME) $(INCLUDE)
 
-clean:
-	rm -f $(NAME)
+$(LIBFT):
+	make -C $(LIBFT_DIR)
+
+$(BONUS): $(LIBFT) $(BONUS_OFILES)
+	cc $(CFLAGS) $(BONUS_OFILES) -o $(BONUS) $(INCLUDE)
+	
+bonus: $(BONUS)
+
+clean: 
+	rm -f $(OFILES) $(BONUS_OFILES) 
+	make -C $(LIBFT_DIR) clean
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS)
 
 re: fclean all
 
-bonus: $(LIBFT) $(OFILES)
-	cp $(LIBFT_DIR)/$(LIBFT) $(NAME)
-	ar rcs $(NAME) $(OFILES)
-
 .PHONY: all clean fclean re bonus
+

@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:28:52 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/21 14:29:03 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/21 12:21:54 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ t_stack	*ft_lstnew(int nbr)
 
 void	ft_lstadd_back(t_stack **start, t_stack **end, t_stack *new)
 {
+	if (!new)
+		return ;
 	if (!(*start))
 	{
 		*start = new;

@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:38:24 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/21 14:42:25 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/22 05:43:38 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,38 +30,7 @@ void	ft_sort_3(t_stack **stack_a)
 	}
 }
 
-void	ft_do_pa(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
-{
-	t_stack	*temp;
-
-	temp = *stack_b;
-	if ((*meta)->b_size > 1)
-	{
-		*stack_b = (*stack_b)->next;
-		(*stack_b)->prev = temp->prev;
-	}
-	temp->prev->next = *stack_b;
-	temp->next = (*stack_a);
-	temp->prev = (*stack_a)->prev;
-	(*stack_a)->prev->next = temp;
-	(*stack_a)->prev = temp;
-	(*stack_a) = temp;
-	(*meta)->a_size += 1;
-	(*meta)->b_size -= 1;
-	if (temp->nbr > (*meta)->a_max)
-		(*meta)->a_max = temp->nbr;
-	else if (temp->nbr < (*meta)->a_min)
-		(*meta)->a_min = temp->nbr;
-	if ((*meta)->b_size > 0)
-	{
-		if (temp->nbr == (*meta)->b_min)
-			(*meta)->b_min = ft_min(*stack_b);
-		else if (temp->nbr == (*meta)->b_max)
-			(*meta)->b_max = ft_max(*stack_b);
-	}
-}
-
-int	ft_cheapest_pa(t_meta *meta, t_stack *stack_a, int b_nbr)
+int	ft_cheap_pa(t_meta *meta, t_stack *stack_a, int b_nbr)
 {
 	int	i;
 
@@ -94,7 +63,7 @@ void	ft_push_back(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
 
 	while ((*meta)->b_size)
 	{
-		i = ft_cheapest_pa(*meta, *stack_a, (*stack_b)->nbr);
+		i = ft_cheap_pa(*meta, *stack_a, (*stack_b)->nbr);
 		if (i > 0)
 		{
 			ft_do_r(stack_a, i);
@@ -108,4 +77,13 @@ void	ft_push_back(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
 		ft_do_pa(meta, stack_a, stack_b);
 		ft_print_op("pa", 1);
 	}
+}
+
+void	ft_final_sort(t_meta **meta, t_stack **stack_a, t_stack **stack_b)
+{
+	if ((*meta)->a_size == 3)
+		ft_sort_3(stack_a);
+	if ((*meta)->b_size > 0)
+		ft_push_back(meta, stack_a, stack_b);
+	ft_rot_sort(*stack_a, *meta, 1);
 }
