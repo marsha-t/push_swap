@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:29 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 10:13:02 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/22 14:53:03 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	main(int argc, char **argv)
 	meta = ft_create_meta(argc);
 	if (!meta)
 		return (ft_lstfree(&stack_a, &meta, 1, 1));
-	stack_a = ft_create_st_a(argc, argv, &meta);
+	stack_a = ft_st_a_meta(argc, argv, &meta);
 	if (!stack_a)
 		return (0);
 	while (!ft_rot_sort(stack_a, meta, 0) && meta->a_size > 3)

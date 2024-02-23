@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 10:31:53 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/22 14:52:49 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int		ft_is_dup(int n, t_stack *start);
 t_stack	*ft_minmax_lstnew(t_meta **meta, int i, long n);
 int		ft_error_free(t_stack **start, t_meta **meta);
 int		ft_checks(char *str, t_stack **start, t_meta **meta);
-t_stack	*ft_create_st_a(int argc, char **argv, t_meta **meta);
+t_stack	*ft_st_a_meta(int argc, char **argv, t_meta **meta);
 
 t_stack	*ft_lstnew(int nbr);
 void	ft_lstadd(t_stack **start, t_stack **end, t_stack *new, t_meta **meta);
