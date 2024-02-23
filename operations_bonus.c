@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:31:19 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/23 10:15:32 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/23 10:18:08 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void	ft_do_s(t_stack **stack)
 {
 	int	temp;
-	
+
 	if (!(*stack) || !((*stack)->next))
 		return ;
 	temp = (*stack)->nbr;
@@ -27,7 +27,7 @@ void	ft_do_s(t_stack **stack)
 void	ft_do_p(t_stack **src, t_stack **dest)
 {
 	t_stack	*temp;
-	
+
 	if (!(*src))
 		return ;
 	temp = *src;
@@ -52,14 +52,14 @@ void	ft_do_r(t_stack **stack)
 		current = current->next;
 	if (current != *stack)
 		current->next = temp;
-	if ((*stack)->next) 
+	if ((*stack)->next)
 		*stack = (*stack)->next;
 	temp->next = 0;
 }
 
 void	ft_do_rr(t_stack **stack)
 {
-	t_stack *temp;
+	t_stack	*temp;
 	t_stack	*current;
 
 	if (!(*stack))

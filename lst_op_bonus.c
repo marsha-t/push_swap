@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:28:52 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 19:31:40 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/23 10:17:43 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	ft_lstfree(t_stack **start, int error)
 {
 	t_stack	*current;
 	t_stack	*next;
-	
+
 	current = *start;
 	if (current)
 		next = current->next;
