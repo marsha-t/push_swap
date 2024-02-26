@@ -6,12 +6,11 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:28:52 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/23 10:17:43 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/26 06:31:57 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
-#include <stdio.h>
 
 t_stack	*ft_lstnew(int nbr)
 {

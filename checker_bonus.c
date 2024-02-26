@@ -6,12 +6,11 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/22 08:43:45 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/23 14:36:49 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/26 06:31:23 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
-#include <stdio.h>
 
 int	ft_do_and_check(char *op, t_stack **stack_a, t_stack **stack_b)
 {

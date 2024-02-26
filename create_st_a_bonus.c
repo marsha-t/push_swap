@@ -6,12 +6,11 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/22 14:57:24 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 15:19:12 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/26 06:31:39 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
-#include <stdio.h>
 
 t_stack	*ft_st_a(int argc, char **argv)
 {
