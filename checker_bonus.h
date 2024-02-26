@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/23 14:31:46 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/26 07:05:20 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,22 +25,36 @@ typedef struct s_stack
 	int				nbr;
 }	t_stack;
 
+// Execute checks
 int		ft_isdigit(char *str);
 int		ft_is_dup(int n, t_stack *start);
 int		ft_checks(char *str, t_stack **start);
+
+// List operations
 t_stack	*ft_lstnew(int nbr);
 void	ft_lstadd(t_stack **start, t_stack **end, t_stack *new);
 int		ft_lstfree(t_stack **start, int error);
+
+// Create stack a
 t_stack	*ft_st_a(int argc, char **argv);
+
+// Check whether sorted
 int		ft_check_sorted(t_stack *stack);
+
+// Read instruction and call on function to execute
 void	ft_swap(char *str, t_stack **stack_a, t_stack **stack_b);
 void	ft_push(char *str, t_stack **stack_a, t_stack **stack_b);
 void	ft_rotate(char *str, t_stack **stack_a, t_stack **stack_b);
 void	ft_revrotate(char *str, t_stack **stack_a, t_stack **stack_b);
 int		ft_do_op(t_stack **stack_a, t_stack **stack_b, char *str);
+
+// Execute operations
 void	ft_do_s(t_stack **stack);
 void	ft_do_p(t_stack **src, t_stack **dest);
 void	ft_do_r(t_stack **stack);
 void	ft_do_rr(t_stack **stack);
+
+// Execute operations and check whether sorted
+int	ft_do_and_check(char *op, t_stack **stack_a, t_stack **stack_b);
 
 #endif
