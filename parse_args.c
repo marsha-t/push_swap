@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:28:24 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/27 15:01:15 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/27 16:46:14 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ t_stack	*ft_parse_arrstr(char **argv, t_meta **meta)
 	{
 		if (ft_checks(argv[i], &start, meta) == 1)
 		{
-			new = ft_minmax_lstnew(meta, i, ft_atoi(argv[i]));
+			new = ft_minmax_lstnew(meta, i + 1, ft_atoi(argv[i]));
 			ft_lstadd(&start, &end, new, meta);
 		}
 		else
@@ -68,13 +68,33 @@ t_stack	*ft_parse_arrstr(char **argv, t_meta **meta)
 	return (start);
 }
 
+void	ft_free_arrstr(char **argv)
+{
+	int	i;
+
+	i = 0;
+	while (argv[i])
+	{
+		free(argv[i]);
+		i++;
+	}
+	free(argv);
+}
+
 t_stack	*ft_parse_str(char **argv, t_meta **meta)
 {
 	char	**split;
 	t_stack	*stack_a;
 
 	split = ft_split(argv[1], ' ');
+	if (split[0] == 0)
+	{
+		ft_lstfree(0, meta, 1, 1);
+		free(split);
+		return (0);
+	}
 	stack_a = ft_parse_arrstr(split, meta);
+	ft_free_arrstr(split);
 	return (stack_a);
 }
 

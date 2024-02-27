@@ -5,7 +5,7 @@ CFLAGS = -Wall -Wextra -Werror
 CFILES = basic_ft.c cheap_pb.c parse_args.c check_sort.c do_cheap_pb.c do_pa.c do_pb.c final_sort.c meta.c operations.c push_swap.c checks.c  lst_op.c
 OFILES = ${CFILES:.c=.o}
 BONUS = checker
-BONUS_CFILES = checker_bonus.c checks_bonus.c lst_op_bonus.c create_st_a_bonus.c check_sort_bonus.c do_op_bonus.c operations_bonus.c
+BONUS_CFILES = checker_bonus.c checks_bonus.c lst_op_bonus.c parse_args_bonus.c check_sort_bonus.c do_op_bonus.c operations_bonus.c
 BONUS_OFILES = ${BONUS_CFILES:.c=.o}
 
 INCLUDE = -L ./libft -lft

@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/22 08:43:45 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/27 06:49:03 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/27 17:18:02 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	main(int argc, char **argv)
 	if (argc == 1)
 		return (0);
 	stack_b = 0;
-	stack_a = ft_st_a(argc, argv);
+	stack_a = ft_parse_args(argc, argv);
 	if (!stack_a)
 		return (ft_lstfree(&stack_a, 0));
 	op = get_next_line(0);

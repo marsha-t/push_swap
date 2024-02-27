@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/27 06:49:07 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/27 16:53:54 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,11 @@ void	ft_lstadd(t_stack **start, t_stack **end, t_stack *new);
 int		ft_lstfree(t_stack **start, int error);
 
 // Create stack a
-t_stack	*ft_st_a(int argc, char **argv);
+t_stack	*ft_parse_direct(int argc, char **argv);
+t_stack	*ft_parse_arrstr(char **argv);
+void	ft_free_arrstr(char **argv);
+t_stack	*ft_parse_str(char **argv);
+t_stack	*ft_parse_args(int argc, char **argv);
 
 // Check whether sorted
 int		ft_check_sorted(t_stack *stack);

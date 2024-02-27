@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/27 14:59:43 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/27 16:45:47 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ int		ft_checks(char *str, t_stack **start, t_meta **meta);
 // Create stack a and initialise meta
 t_stack	*ft_parse_direct(int argc, char **argv, t_meta **meta);
 t_stack	*ft_parse_arrstr(char **argv, t_meta **meta);
+void	ft_free_arrstr(char **argv);
 t_stack	*ft_parse_str(char **argv, t_meta **meta);
 t_stack	*ft_parse_args(int argc, char **argv, t_meta **meta);
 
