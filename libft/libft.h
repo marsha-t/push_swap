@@ -33,6 +33,7 @@ typedef struct s_list
 
 int		ft_strlen(char *str);
 long	ft_atoi(const char *str);
+char	**ft_split(char const *s, char c);
 
 char	*ft_strchr(const char *s, int c);
 void	*ft_lstclear(t_list **head, int clear);
