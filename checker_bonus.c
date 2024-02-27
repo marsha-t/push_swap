@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/22 08:43:45 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/26 06:31:23 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/27 06:49:03 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	main(int argc, char **argv)
 	{
 		if (ft_do_and_check(op, &stack_a, &stack_b) == 1)
 			return (0);
-	}	
+	}
 	ft_lstfree(&stack_a, 0);
 	ft_lstfree(&stack_b, 0);
 	return (0);

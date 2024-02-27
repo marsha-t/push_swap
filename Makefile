@@ -32,6 +32,7 @@ clean:
 
 fclean: clean
 	rm -f $(NAME) $(BONUS)
+	make -C $(LIBFT_DIR) fclean
 
 re: fclean all
 

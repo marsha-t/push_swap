@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/26 07:05:20 by mateo            ###   ########.fr       */
+/*   Updated: 2024/02/27 06:49:07 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,6 @@ void	ft_do_r(t_stack **stack);
 void	ft_do_rr(t_stack **stack);
 
 // Execute operations and check whether sorted
-int	ft_do_and_check(char *op, t_stack **stack_a, t_stack **stack_b);
+int		ft_do_and_check(char *op, t_stack **stack_a, t_stack **stack_b);
 
 #endif
