@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/29 10:35:44 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/27 16:45:47 by mateo            ###   ########.fr       */
+/*   Updated: 2024/03/12 14:47:28 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ typedef struct s_stack
 
 typedef struct s_meta
 {
-	int	argc;
 	int	a_size;
 	int	b_size;
 	int	a_min;
@@ -43,7 +42,7 @@ typedef struct s_meta
 // Create a meta data structure
 int		ft_min(t_stack *stack);
 int		ft_max(t_stack *stack);
-t_meta	*ft_create_meta(int argc);
+t_meta	*ft_create_meta(void);
 
 // List operations
 t_stack	*ft_lstnew(int nbr);

@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 15:24:59 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 06:26:11 by mateo            ###   ########.fr       */
+/*   Updated: 2024/03/12 14:40:32 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,10 @@ int	ft_check_sorted(t_stack *stack)
 
 void	ft_sort_rot_sort(int i, t_meta *meta)
 {
-	if (i <= (meta->argc / 2))
+	if (i <= (meta->a_size / 2))
 		ft_print_op("ra", i);
 	else
-		ft_print_op("rra", meta->argc - i);
+		ft_print_op("rra", meta->a_size - i);
 }
 
 int	ft_rot_sort(t_stack *stack_a, t_meta *meta, int sort)

@@ -6,7 +6,7 @@
 /*   By: mateo <mateo@student.42abudhabi.ae>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 14:34:22 by mateo             #+#    #+#             */
-/*   Updated: 2024/02/22 09:59:12 by mateo            ###   ########.fr       */
+/*   Updated: 2024/03/12 14:47:18 by mateo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,11 @@ int	ft_max(t_stack *stack)
 	return (max);
 }
 
-t_meta	*ft_create_meta(int argc)
+t_meta	*ft_create_meta(void)
 {
 	t_meta	*meta;
 
 	meta = malloc(sizeof(t_meta));
-	meta->argc = argc - 1;
 	meta->a_size = 0;
 	meta->b_size = 0;
 	meta->steps = INT_MAX;
